@@ -171,3 +171,9 @@ button[type="submit"]:hover {
   .header { align-items: flex-start; flex-direction: column; gap: 14px; }
   .header nav { gap: 16px; }
 }
+
+/* Lab 8: when the API can't be reached */
+.error {
+  border-left: 4px solid #e2001a;
+  color: #a30013;
+}

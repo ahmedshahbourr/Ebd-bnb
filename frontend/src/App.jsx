@@ -5,22 +5,36 @@ import HomePage from "./pages/HomePage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import AddListingPage from "./pages/AddListingPage.jsx";
 import ListingPage from "./pages/ListingPage.jsx";
-import initialListings from "./data/listings.js";
+import { getListings, createListing, removeListing } from "./api/listings.js";
 
 function App() {
-  const [listings, setListings] = useState(initialListings);
+  const [listings, setListings] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  function addListing(listing) {
-    setListings([...listings, listing]);
-  }
+  useEffect(() => {
+    getListings()
+      .then((data) => setListings(data))
+      .catch(() => setError("Can't reach the API."))
+      .finally(() => setLoading(false));
+  }, []);
 
-  function deleteListing(id) {
-    setListings(listings.filter((l) => l._id !== id));
-  }
+  async function addListing(listing) {
+    const saved = await createListing(listing);
+    setListings([...listings, saved]);
+}
+
+  async function deleteListing(id) {
+  await removeListing(id);
+  setListings(listings.filter((l) => l._id !== id));
+}
 
   useEffect(() => {
     document.title = `ebd bn'b (${listings.length} listings)`;
   }, [listings]);
+
+  if (loading) return <p className="page">Loading...</p>;
+  if (error) return <p className="page error">{error}</p>;
 
   return (
     <main>
